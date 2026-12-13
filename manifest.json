@@ -1,0 +1,16 @@
+{
+  "name": "ROXY v8 — Glass Study Workspace",
+  "short_name": "ROXY v8",
+  "description": "منظومة مذاكرة زجاجية تفاعلية مع منهج، مكتبة مراجع، خرائط ذهنية، وتدقيق التغطية.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

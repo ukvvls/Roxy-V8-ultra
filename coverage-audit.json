@@ -1,0 +1,43 @@
+{
+  "version": "8.0.0",
+  "generatedAt": "2026-12-13",
+  "overallCoveragePercent": 84,
+  "status": "جيد جداً — جاهز للمراجعة المكثفة",
+  "domains": [
+    {
+      "name": "علوم الحاسب والبرمجة",
+      "coveredTopics": 17,
+      "totalTopics": 20,
+      "coveragePercent": 85,
+      "notes": "تغطية قوية للهياكل والأنظمة الموزعة مع ضرورة مراجعة حالات الشجر المتقدمة."
+    },
+    {
+      "name": "الرياضيات التطبيقية",
+      "coveredTopics": 13,
+      "totalTopics": 16,
+      "coveragePercent": 81,
+      "notes": "تم استيعاب الجبر الخطي جيداً؛ يُنصح بمزيد من التمارين على القيم الذاتية."
+    },
+    {
+      "name": "الشبكات والأمن السيبراني",
+      "coveredTopics": 11,
+      "totalTopics": 12,
+      "coveragePercent": 92,
+      "notes": "جاهزية مرتفعة في البروتوكولات والتشفير وبروتوكول TLS."
+    },
+    {
+      "name": "قواعد البيانات والأنظمة",
+      "coveredTopics": 12,
+      "totalTopics": 15,
+      "coveragePercent": 80,
+      "notes": "التطبيع واضح؛ يُنصح بمراجعة خطط التنفيذ والفهارس المركبة."
+    },
+    {
+      "name": "الذكاء الاصطناعي والبيانات",
+      "coveredTopics": 14,
+      "totalTopics": 17,
+      "coveragePercent": 82,
+      "notes": "مفاهيم التقييم ومقاييس الدقة مكتملة مع متابعة حالات عدم التوازن."
+    }
+  ]
+}

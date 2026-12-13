@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0f19" />
+  <title>ROXY v8 — Glass Study Workspace</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="glass.css" />
+</head>
+<body class="theme-glass-dark">
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="glass-header">
+    <div class="brand-group">
+      <img src="icon.svg" alt="ROXY v8 Logo" class="brand-logo" />
+      <div>
+        <div class="brand-title-row">
+          <h1 class="brand-title">ROXY v8</h1>
+          <span class="version-pill">Glass Study • v8.0</span>
+        </div>
+        <p class="brand-subtitle">منظومة مذاكرة زجاجية تفاعلية: منهج، مكتبة مراجع، خرائط ذهنية، وتدقيق التغطية</p>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="search-box">
+        <input id="globalSearch" type="search" placeholder="ابحث في الدروس، المراجع، أو العقد الذهنية..." aria-label="بحث شامل" />
+      </div>
+      <button id="themeToggle" class="glass-btn ghost-btn" type="button" title="تبديل النمط">
+        <span id="themeLabel">نمط نهاري زجاجي</span>
+      </button>
+      <button id="resetProgressBtn" class="glass-btn danger-ghost" type="button" title="إعادة ضبط التقدم">
+        إعادة ضبط
+      </button>
+    </div>
+  </header>
+
+  <section class="stats-strip" id="statsStrip"></section>
+
+  <nav class="glass-tabs" role="tablist" aria-label="أقسام منصة المذاكرة">
+    <button class="tab-btn active" data-tab="curriculum" role="tab" aria-selected="true">المنهج الدراسي</button>
+    <button class="tab-btn" data-tab="library" role="tab" aria-selected="false">مكتبة المذاكرة</button>
+    <button class="tab-btn" data-tab="mindmaps" role="tab" aria-selected="false">الخرائط الذهنية</button>
+    <button class="tab-btn" data-tab="audit" role="tab" aria-selected="false">تدقيق التغطية</button>
+  </nav>
+
+  <main class="workspace-container">
+    <section id="tab-curriculum" class="tab-panel active">
+      <div class="panel-toolbar">
+        <div class="filter-pills" id="subjectFilters"></div>
+        <div class="status-summary" id="curriculumProgressText"></div>
+      </div>
+      <div class="cards-grid" id="curriculumGrid"></div>
+    </section>
+
+    <section id="tab-library" class="tab-panel">
+      <div class="panel-toolbar">
+        <div class="filter-pills" id="libraryTypeFilters"></div>
+        <span class="helper-note">بطاقات ملخصات وأوراق عمل جاهزة للمراجعة السريعة</span>
+      </div>
+      <div class="library-grid" id="libraryGrid"></div>
+    </section>
+
+    <section id="tab-mindmaps" class="tab-panel">
+      <div class="panel-toolbar">
+        <div class="filter-pills" id="mindmapSelector"></div>
+        <span class="helper-note">انقر على أي عقدة لاستعراض الشرح والتفاصيل المرتبطة</span>
+      </div>
+      <div class="mindmap-layout">
+        <div class="glass-card mindmap-canvas-card">
+          <svg id="mindmapSvg" viewBox="0 0 860 440" class="mindmap-svg" role="img" aria-label="خريطة ذهنية تفاعلية"></svg>
+        </div>
+        <aside class="glass-card mindmap-inspector" id="mindmapInspector">
+          <h3>تفاصيل العقدة</h3>
+          <p class="muted">اختر عقدة من الخريطة الذهنية لعرض الملخص والمفاهيم الفرعية.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="tab-audit" class="tab-panel">
+      <div class="panel-toolbar">
+        <h2 class="section-heading">تقرير تغطية المنهج والجاهزية</h2>
+        <span class="badge-chip" id="auditOverallScore"></span>
+      </div>
+      <div class="audit-grid" id="auditGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="badge-chip" id="modalSubject"></span>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="إغلاق">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button class="glass-btn primary-btn" id="toggleCompleteBtn" type="button">تحديد كمكتمل</button>
+        <button class="glass-btn ghost-btn" id="closeModalSecondaryBtn" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="glass-footer">
+    <span>ROXY v8 Glass Study • يعمل دون اتصال عبر Service Worker مع حفظ تلقائي للتقدم محلياً</span>
+  </footer>
+
+  <script src="curriculum.js"></script>
+  <script src="study-library.js"></script>
+  <script src="mindmaps.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
